@@ -19,6 +19,7 @@ import { ArtMotionCompositions } from "./styles/art-motion";
 import { FootageReelComps } from "./footage-starter/FootageReel";
 import { KitV3Compositions } from "./styles/kit-v3";
 import { CAVE_FPS, CAVE_FRAMES, CaveStick } from "./v02/CaveStick";
+import { BUBBLE_FPS, BUBBLE_FRAMES, BubbleStill } from "./v03/Bubble";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -65,6 +66,7 @@ export const RemotionRoot: React.FC = () => {
           music videos …). Each style registers Style-<Name> + Style-<Name>-Look itself, in its own Studio folder. */}
       <KitV3Compositions />
       <Composition id="V02-CaveStick" component={CaveStick} durationInFrames={CAVE_FRAMES} fps={CAVE_FPS} width={1080} height={1920} />
+      <Composition id="V03-Bubble" component={BubbleStill} durationInFrames={BUBBLE_FRAMES} fps={BUBBLE_FPS} width={1920} height={1080} />
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
     </>
   );
