@@ -1,0 +1,86 @@
+{
+ "title": "Behind the scenes · Minecraft story · 9:16",
+ "format": "9:16",
+ "style": "Style: polished 3D animated feature-film still (stylized, like a modern family animation movie), expressive faces, soft cinematic lighting with warm practical lights and cool shadows, shallow depth of field, rich detail. Vertical 9:16 composition, the important subject in the upper-middle of the frame (the lower quarter stays calm for subtitles). NO text, NO letters, NO numbers, NO logos or brand marks anywhere.",
+ "character": {
+  "A": "THE HERO (identical in every image): a stylized young Swedish indie programmer, late 20s, messy light-brown hair, short light-brown beard, round thin glasses, dark grey hoodie over a black t-shirt, friendly but intense eyes."
+ },
+ "shots": [
+  {
+   "id": "s01",
+   "prompt": "Night. THE HERO alone in a small cluttered bedroom-office, lit only by a glowing monitor that shows a green-and-brown world made of big cubes; empty soda cans and snack wrappers on the desk; camera low behind his shoulder."
+  },
+  {
+   "id": "s02",
+   "prompt": "Stockholm, winter 2009, dusk: snowy old street with warm lit apartment windows, one window on the third floor glows blue from a computer screen. No people close-up."
+  },
+  {
+   "id": "s03",
+   "prompt": "Daytime open-plan office of a small web company: THE HERO at a plain desk among coworkers, chin on hand, bored, looking at a dull spreadsheet-like screen; grey light."
+  },
+  {
+   "id": "s04",
+   "prompt": "Night at home: THE HERO typing code fast on an old PC with a chunky keyboard, warm desk lamp, mug of coffee steaming, screen reflected in his glasses, sticky notes with doodles of cubes."
+  },
+  {
+   "id": "s05",
+   "prompt": "Extreme close-up of THE HERO's face lit by the monitor, eyes wide with an idea; in the reflection of his glasses a simple game world made of grey cubes is visible."
+  },
+  {
+   "id": "s06",
+   "prompt": "THE HERO pushing his sleeves up, determined smile, cracking his knuckles in front of an empty code editor (only abstract coloured lines, no readable text); dramatic rim light."
+  },
+  {
+   "id": "s07",
+   "prompt": "Top-down view of his desk at dawn: six empty coffee mugs in a row, crumpled papers, a paper wall calendar with six days crossed out by red marker (just X marks, no digits), keyboard, tired hand."
+  },
+  {
+   "id": "s08",
+   "prompt": "Close-up of a monitor showing a very first primitive game world: green grass cubes, brown dirt cubes, a few blocky trees, a tiny blocky person standing alone, flat blue sky; no interface, no text; pixel textures."
+  },
+  {
+   "id": "s09",
+   "prompt": "Three skeptical young gamers in a dark room laughing and pointing at a laptop that shows blocky low-resolution cube graphics; one shrugs, one facepalms; playful mockery."
+  },
+  {
+   "id": "s10",
+   "prompt": "THE HERO at his PC hovering the mouse over a big glowing green button on a simple shop page (the button has only a shopping-cart icon), a single gold coin stack beside the keyboard; brave, nervous smile."
+  },
+  {
+   "id": "s11",
+   "prompt": "Cozy living room at evening: two kids and their dad on a couch, faces lit by a TV showing a huge castle and houses built from cubes; excitement, pointing."
+  },
+  {
+   "id": "s12",
+   "prompt": "A teenage boy in a bedroom with headphones and a small microphone recording himself playing a cube-building game, a red record light glowing on a webcam; posters on the wall without text."
+  },
+  {
+   "id": "s13",
+   "prompt": "THE HERO jumping up from his chair, hands on head in shock, as his screen shows a line chart shooting straight up and a flood of notification bubbles (icons only); confetti-like glow."
+  },
+  {
+   "id": "s14",
+   "prompt": "Office: THE HERO smiling, handing a sealed envelope (resignation) to a surprised middle-aged boss across a desk; through the window behind, a sunny sky."
+  },
+  {
+   "id": "s15",
+   "prompt": "A small cozy indie game studio in a loft: THE HERO and four young developers at desks with plants and cube figurines, whiteboard full of cube sketches (no words), warm teamwork mood."
+  },
+  {
+   "id": "s16",
+   "prompt": "Studio front door opening: three serious businesspeople in dark suits stand in a bright corridor, the one in front holding an enormous oversized cardboard check (blank, no writing); THE HERO stunned in the doorway, seen from behind his shoulder."
+  },
+  {
+   "id": "s17",
+   "prompt": "Night view of planet Earth from space covered with countless tiny glowing cube-shaped lights across every continent, like a network of players; epic and beautiful."
+  },
+  {
+   "id": "s18",
+   "prompt": "Sunset. THE HERO, a bit older, standing on a hill made of grass cubes in a blocky world at golden hour, looking at the horizon where a cube sun sets; calm, nostalgic, wind in his hair."
+  },
+  {
+   "id": "s19",
+   "prompt": "Theatre stage: a big red velvet curtain being pulled aside by a hand, revealing behind it a glowing desk with game controllers, a sketchbook of game ideas and a computer; mysterious 'behind the scenes' mood, spotlight."
+  }
+ ]
+}
