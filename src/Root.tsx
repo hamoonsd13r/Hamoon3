@@ -20,6 +20,8 @@ import { FootageReelComps } from "./footage-starter/FootageReel";
 import { KitV3Compositions } from "./styles/kit-v3";
 import { CAVE_FPS, CAVE_FRAMES, CaveStick } from "./v02/CaveStick";
 import { BUBBLE_FPS, BUBBLE_FRAMES, BubbleStill } from "./v03/Bubble";
+import { V04, V04_FPS, V04_LOOK } from "./v04/Video";
+import { DUR as V04_DUR } from "./v04/shots";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -67,6 +69,10 @@ export const RemotionRoot: React.FC = () => {
       <KitV3Compositions />
       <Composition id="V02-CaveStick" component={CaveStick} durationInFrames={CAVE_FRAMES} fps={CAVE_FPS} width={1080} height={1920} />
       <Composition id="V03-Bubble" component={BubbleStill} durationInFrames={BUBBLE_FRAMES} fps={BUBBLE_FPS} width={1920} height={1080} />
+      <Composition id="V04" component={V04} durationInFrames={Math.ceil(V04_DUR * V04_FPS)} fps={V04_FPS} width={1080} height={1920} defaultProps={{}} />
+      <Composition id="V04-Silent" component={V04} durationInFrames={Math.ceil(V04_DUR * V04_FPS)} fps={V04_FPS} width={1080} height={1920} defaultProps={{ audio: false }} />
+      <Composition id="V04-Look" component={V04} durationInFrames={V04_LOOK.length} fps={V04_FPS} width={1080} height={1920} defaultProps={{ times: V04_LOOK, audio: false }}
+        calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, (props as { times?: number[] }).times?.length ?? 1) })} />
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
     </>
   );
