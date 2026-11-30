@@ -18,7 +18,6 @@ const overlay = (t: number) => (
   <>
     <CountChip t={t} t0={Wd(1, "چهل")} t1={Wd(1, "آفتابی") - 0.1} to={40} unit="KM" label="کویر لوت" y={300} />
     <BottleMeter t={t} show={[Wd(8, "یه", 2) - 0.2, E(10) + 0.1]} drain={[Wd(8, "ساعت"), E(9)]} from={1} to={0} label="بطری کیان" sub="1 لیتر عرق در ساعت" />
-    <BottleMeter t={t} show={[L(19) - 0.1, E(19) + 0.2]} drain={[L(19), L(19) + 0.1]} from={0} to={0} label="آب" sub="تمام شد" />
     <FrameFlash t={t} times={FLASHES} />
     <Captions t={t} chunks={CHUNKS} quoteSp={["G"]} keywords={["آب", "لیتر", "سکوت", "اشتباهش", "فلش", "نجات", "راه"]} />
     <div style={{ position: "absolute", inset: 0, background: "#000", opacity: ease.in(ramp(t, END + 0.6, DUR - 0.3)) }} />
@@ -33,7 +32,7 @@ export const V04_SPEC: StorySpec = {
   vignette: 0.45,
   grain: 0.05,
   fadeIn: 0,
-  // audio: "v04/mix.wav",
+  audio: "v04/mix.wav",
 };
 
 export const V04: React.FC<StoryProps> = (p) => <StoryFilm spec={V04_SPEC} theme={NIGHT_DOC} {...p} />;
