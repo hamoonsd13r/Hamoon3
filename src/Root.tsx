@@ -22,6 +22,7 @@ import { CAVE_FPS, CAVE_FRAMES, CaveStick } from "./v02/CaveStick";
 import { BUBBLE_FPS, BUBBLE_FRAMES, BubbleStill } from "./v03/Bubble";
 import { V04, V04_FPS, V04_LOOK } from "./v04/Video";
 import { DUR as V04_DUR } from "./v04/shots";
+import { V05, V05_DUR, V05_FPS, V05_LOOK } from "./v05/Video";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -72,6 +73,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V04" component={V04} durationInFrames={Math.ceil(V04_DUR * V04_FPS)} fps={V04_FPS} width={1080} height={1920} defaultProps={{}} />
       <Composition id="V04-Silent" component={V04} durationInFrames={Math.ceil(V04_DUR * V04_FPS)} fps={V04_FPS} width={1080} height={1920} defaultProps={{ audio: false }} />
       <Composition id="V04-Look" component={V04} durationInFrames={V04_LOOK.length} fps={V04_FPS} width={1080} height={1920} defaultProps={{ times: V04_LOOK, audio: false }}
+        calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, (props as { times?: number[] }).times?.length ?? 1) })} />
+      <Composition id="V05" component={V05} durationInFrames={Math.ceil(V05_DUR * V05_FPS)} fps={V05_FPS} width={1920} height={1080} defaultProps={{}} />
+      <Composition id="V05-Silent" component={V05} durationInFrames={Math.ceil(V05_DUR * V05_FPS)} fps={V05_FPS} width={1920} height={1080} defaultProps={{ audio: false }} />
+      <Composition id="V05-Look" component={V05} durationInFrames={V05_LOOK.length} fps={V05_FPS} width={1920} height={1080} defaultProps={{ times: V05_LOOK, audio: false }}
         calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, (props as { times?: number[] }).times?.length ?? 1) })} />
       {/* your videos: <Composition id="V01" component={Video01} durationInFrames={…} fps={30} width={1080} height={1920} /> */}
     </>
