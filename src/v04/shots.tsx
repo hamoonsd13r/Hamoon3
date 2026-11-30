@@ -16,10 +16,10 @@ export const DUR = C.total;
 
 // where things are in each picture (tuned after the images arrive)
 export const POS = {
-  sun3: [540, 330, 120] as const, // x, y, r of the sun in image 3
-  head8: [560, 640, 110] as const, // Kian's head in image 8 (x, y, r)
-  flash16: [540, 520] as const, // the camera's flash in image 16
-  lights17: [[505, 1010], [575, 1010]] as const, // the two headlights on the horizon in image 17
+  sun3: [686, 339, 120] as const, // x, y, r of the sun in image 3
+  head8: [340, 680, 200] as const, // Kian's head in image 8 (x, y, r)
+  flash16: [581, 259] as const, // the camera's flash in image 16
+  lights17: [[682, 752], [702, 752]] as const, // the two headlights on the horizon in image 17
   anchor: { 4: [0.4, 0.85], 6: [0.5, 0.8], 7: [0.55, 0.85], 8: [0.5, 0.8], 12: [0.35, 0.85], 13: [0.5, 0.7], 14: [0.35, 0.85], 15: [0.5, 0.7], 16: [0.5, 0.75], 17: [0.3, 0.95], 19: [0.35, 0.85] } as Record<number, [number, number]>,
 };
 
