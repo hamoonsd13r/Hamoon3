@@ -1,64 +1,19 @@
-// v06 «کجا بشینیم که معلم صدامون نکنه؟» — blocky 3D classroom comedy, 1080×1920. The world is built once
-// (world.ts), the director poses characters + camera for film time t, the composer renders (bloom, DOF, AgX, vignette).
+// v06 «کجا بشینیم که معلم صدامون نکنه؟» — blocky 3D classroom comedy, 1080×1920, ~53 s. World (world.ts) built
+// once; the director (director.ts) acts it on the voice lines; the composer renders (bloom, DOF, ACES, vignette).
+// On top: word-by-word captions (speaker colours: narrator white, teacher amber, Arian orange, Bardia blue) and
+// the closing question card.
 import { ThreeCanvas } from "@remotion/three";
 import { useFrame, useThree } from "@react-three/fiber";
 import React, { useLayoutEffect, useMemo } from "react";
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { makeChar, SIT } from "./chars";
-import { ARIAN, BARDIA, buildWorld, DESK, PILLAR, SABOURI } from "./world";
+import { FONT_NUM, FONT_TEXT } from "../fonts";
+import { AT, BEATS, buildDirector, END, FILM_DUR, TEXT, WHO } from "./director";
+import DURS from "./durs.json";
 
-const ease = (u: number) => u * u * (3 - 2 * u);
-const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-
-function buildDirector(gl: THREE.WebGLRenderer, scene: THREE.Scene, cam: THREE.PerspectiveCamera) {
-  const W = buildWorld(gl, scene, cam);
-  const arian = makeChar(ARIAN), bardia = makeChar(BARDIA), teacher = makeChar(SABOURI);
-  scene.add(arian.root, bardia.root, teacher.root);
-  const tmp = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), line = new THREE.Line3();
-  const shot = (pos: [number, number, number], look: [number, number, number], fov: number, focus: number) => {
-    cam.position.set(...pos);
-    // hide extras that sit between the camera and the subject (or right in front of the lens)
-    a.set(...pos);
-    b.set(...look);
-    line.set(a, b);
-    for (const s of W.students) {
-      s.ch.root.getWorldPosition(tmp);
-      tmp.y += 4.2;
-      const c = line.closestPointToPoint(tmp, true, new THREE.Vector3());
-      const along = a.distanceTo(c) / Math.max(0.001, a.distanceTo(b));
-      s.ch.root.visible = !(tmp.distanceTo(c) < 2.6 && along < 0.92) && tmp.distanceTo(a) > 2.5;
-    }
-    cam.fov = fov;
-    cam.updateProjectionMatrix();
-    cam.lookAt(...look);
-    W.dof.cocMaterial.worldFocusDistance = focus;
-  };
-  const update = (t: number) => {
-    W.update(t);
-    const [ax, az] = DESK(2, 2), [bx, bz] = DESK(2, 1);
-    const blink = (o: number) => ((t + o) % 3.2 < 0.12 ? 1 : 0);
-    // LOOK TEST: three set-ups, one per second
-    const k = Math.floor(t) % 3;
-    teacher.pose({ x: -1, y: 0, z: -10.5, rotY: 0.15, head: [0, k === 0 ? 0.2 : 0, 0], armR: [-0.6, 0.2, 1.2], armL: [0, 0, 0.2] });
-    teacher.face({ blink: blink(0.5), talk: 0, mood: k === 2 ? "deadpan" : "stern", lookX: k === 2 ? 0.8 : 0 });
-    bardia.pose({ x: bx, y: 0, z: bz + 0.55, rotY: Math.PI, ...SIT, lean: -0.05, armL: [-1.1, 0.1, 0.9], armR: [-1.0, -0.1, 0.6] });
-    bardia.face({ blink: blink(1.1), talk: 0, mood: "eager" });
-    if (k < 2) {
-      arian.pose({ x: ax, y: 0, z: az + 0.55, rotY: Math.PI, ...SIT, lean: 0.05, head: [0, 0.15, 0], armL: [-1.4, 0.2, 1.4], armR: [-1.4, -0.2, 1.4] });
-      arian.face({ blink: blink(0), talk: 0, mood: k === 1 ? "worried" : "sly", lookX: -0.4 });
-    } else {
-      // hiding behind the pillar: crouched, back against it, sneakers sticking out
-      // sitting on the floor behind the pillar, back to the back wall side, legs out past the pillar's edge
-      arian.pose({ x: PILLAR[0] + 0.5, y: 0, z: PILLAR[1] + 1.55, rotY: -Math.PI / 2, crouch: 1.55, legL: [-1.5, 0.05], legR: [-1.4, 0.25], lean: -0.15, armL: [-0.4, 0.3, 1.6], armR: [-0.4, -0.3, 1.6], head: [0, 0.4, 0] });
-      arian.face({ blink: 0, talk: 0, mood: "scared", lookX: 0.5 });
-    }
-    if (k === 0) shot([9.5, 8.5, 22], [-1, 3.2, -4], 46, 20); // wide from the back corner
-    else if (k === 1) shot([ax + 2.7, 5.0, az - 6.5], [ax - 0.2, 3.9, az + 0.4], 36, 7.2); // close on Arian at his desk, from the aisle
-    else shot([PILLAR[0] - 6.5, 3.6, PILLAR[1] - 8.5], [PILLAR[0] - 0.8, 1.6, PILLAR[1] + 0.9], 34, 10.8); // the teacher's view down the room: the pillar, two sneakers sticking out
-  };
-  return { update, render: () => W.composer.render() };
-}
+export const V06_FPS = 30;
+export const V06_FRAMES = Math.ceil(FILM_DUR * V06_FPS);
+type LineId = keyof typeof DURS;
 
 const Stage: React.FC<{ t: number }> = ({ t }) => {
   const { gl, scene, camera } = useThree();
@@ -71,8 +26,57 @@ const Stage: React.FC<{ t: number }> = ({ t }) => {
   return null;
 };
 
-export type V06Props = { times?: number[] };
-export const V06: React.FC<V06Props> = ({ times }) => {
+const COL = { N: "#ffffff", S: "#ffcf5a", R: "#ff9a3c", B: "#7cc4ff" } as const;
+const NAME = { N: "", S: "آقای صبوری", R: "آرین", B: "بردیا" } as const;
+
+/** words of the current line appear one by one (timed by letters), ≤ 5 words at a time */
+const Caption: React.FC<{ t: number }> = ({ t }) => {
+  const id = (Object.keys(AT) as LineId[]).find((k) => t >= AT[k] - 0.05 && t < END(k) + 0.35);
+  if (!id) return null;
+  const words = TEXT[id].split(" ");
+  const lens = words.map((w) => w.length + 1);
+  const total = lens.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  const starts = lens.map((l) => { const s = AT[id] + (acc / total) * DURS[id] * 0.92; acc += l; return s; });
+  let cur = 0;
+  starts.forEach((s, i) => { if (t >= s) cur = i; });
+  const c0 = Math.floor(cur / 5) * 5;
+  const chunk = words.slice(c0, c0 + 5);
+  const who = WHO[id];
+  const out = 1 - Math.max(0, Math.min(1, (t - END(id) - 0.15) / 0.2));
+  return (
+    <div style={{ position: "absolute", left: 60, right: 60, bottom: 430, display: "flex", flexDirection: "column", alignItems: "center", opacity: out }}>
+      {NAME[who] ? <div style={{ fontFamily: FONT_TEXT, fontSize: 36, color: "#111", background: COL[who], padding: "4px 22px 8px", borderRadius: 14, marginBottom: 12, direction: "rtl" }}>{NAME[who]}</div> : null}
+      <div style={{ direction: "rtl", textAlign: "center", lineHeight: 1.3 }}>
+        {chunk.map((w, i) => {
+          const s = starts[c0 + i];
+          const u = Math.max(0, Math.min(1, (t - s + 0.04) / 0.14));
+          const now = c0 + i === cur;
+          return (
+            <span key={i} style={{ fontFamily: FONT_NUM, fontSize: now ? 86 : 78, color: now ? COL[who] : "#fff", opacity: u, display: "inline-block", margin: "0 10px", transform: `translateY(${(1 - u) * 14}px) scale(${now ? 1.04 : 1})`, WebkitTextStroke: "3px #111", textShadow: "0 6px 0 #111, 0 10px 24px rgba(0,0,0,0.5)" }}>
+              {w}
+            </span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const EndCard: React.FC<{ t: number }> = ({ t }) => {
+  const u = Math.max(0, Math.min(1, (t - BEATS.card) / 0.5));
+  if (u <= 0) return null;
+  const e = u * u * (3 - 2 * u);
+  return (
+    <div style={{ position: "absolute", left: 70, right: 70, top: 300, opacity: e, transform: `translateY(${(1 - e) * 40}px) scale(${0.9 + 0.1 * e})`, padding: "34px 36px 40px", borderRadius: 34, background: "rgba(14,16,24,0.78)", border: "3px solid #ffcf5a", textAlign: "center", direction: "rtl" }}>
+      <div style={{ fontFamily: FONT_NUM, fontSize: 72, color: "#fff", lineHeight: 1.25 }}>تو کلاس شما کی همیشه صدا زده می‌شد؟</div>
+      <div style={{ fontSize: 90, marginTop: 10, transform: `translateY(${Math.sin(t * 5) * 8}px)` }}>👇</div>
+    </div>
+  );
+};
+
+export type V06Props = { times?: number[]; audio?: boolean };
+export const V06: React.FC<V06Props> = ({ times, audio = true }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
   const t = times ? times[Math.min(frame, times.length - 1)] : frame / fps;
@@ -81,8 +85,9 @@ export const V06: React.FC<V06Props> = ({ times }) => {
       <ThreeCanvas width={width} height={height} gl={{ antialias: false, stencil: false, powerPreference: "high-performance" }} camera={{ fov: 40, near: 0.1, far: 200 }}>
         <Stage t={t} />
       </ThreeCanvas>
+      <Caption t={t} />
+      <EndCard t={t} />
+      {audio && !times ? <Audio src={staticFile("v06/mix.wav")} /> : null}
     </AbsoluteFill>
   );
 };
-void ease;
-void clamp;

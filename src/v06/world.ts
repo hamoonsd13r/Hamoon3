@@ -9,7 +9,8 @@ import { R, bookSpines, chalkboard, clockFace, corkBoard, floorTiles, notebook, 
 
 export const ROOM = { x0: -12.5, x1: 12.5, z0: -14, z1: 15, h: 9 };
 export const DESK = (col: number, row: number): [number, number] => [-8.1 + col * 5.4, -6.5 + row * 4.8];
-export const PILLAR: [number, number] = [9.9, 11.8];
+export const PILLAR: [number, number] = [9.9, 11.2];
+export const PILLAR_W = 3.2;
 
 const std = (c: string, rough = 0.8, extra: Partial<THREE.MeshStandardMaterialParameters> = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: rough, ...extra });
 function box(w: number, h: number, d: number, mat: THREE.Material, x: number, y: number, z: number, parent: THREE.Object3D, shadow = true) {
@@ -199,8 +200,8 @@ export function buildWorld(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
 
   // ── THE PILLAR (back right)
   const mPillar = std("#efe6d0", 0.9);
-  const pillar = box(1.8, h, 1.8, mPillar, PILLAR[0], h / 2, PILLAR[1], room);
-  box(2.1, 0.5, 2.1, std("#7fa6a0", 0.8), PILLAR[0], 0.25, PILLAR[1], room);
+  const pillar = box(PILLAR_W, h, PILLAR_W, mPillar, PILLAR[0], h / 2, PILLAR[1], room);
+  box(PILLAR_W + 0.3, 0.5, PILLAR_W + 0.3, std("#7fa6a0", 0.8), PILLAR[0], 0.25, PILLAR[1], room);
 
   // ── desks + chairs, clutter
   const mChair = std("#3b6fb6", 0.5);
@@ -209,6 +210,7 @@ export function buildWorld(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
   const deskGroups: THREE.Group[] = [];
   for (let c = 0; c < 4; c++)
     for (let r = 0; r < 4; r++) {
+      if (c === 3 && r === 3) continue; // the corner by the pillar stays open
       const [x, z] = DESK(c, r);
       const d = new THREE.Group();
       d.position.set(x, 0, z);
@@ -285,7 +287,6 @@ export function buildWorld(gl: THREE.WebGLRenderer, scene: THREE.Scene, camera: 
   composer.addPass(new RenderPass(scene, camera));
   const dof = new DepthOfFieldEffect(camera, { worldFocusDistance: 14, worldFocusRange: 10, bokehScale: 0, resolutionScale: 0.6 });
   const bloom = new BloomEffect({ mipmapBlur: true, luminanceThreshold: 0.82, luminanceSmoothing: 0.25, intensity: 0.7, radius: 0.7 });
-  composer.addPass(new EffectPass(camera, dof));
   composer.addPass(new EffectPass(camera, bloom, new HueSaturationEffect({ saturation: 0.18 }), new BrightnessContrastEffect({ contrast: 0.12, brightness: -0.02 }), new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC }), new VignetteEffect({ darkness: 0.42, offset: 0.32 }), new SMAAEffect()));
 
   /** ambient life at time t: clock, fan, dust drift, students breathing / writing / looking around */

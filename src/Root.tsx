@@ -25,7 +25,7 @@ import { DUR as V04_DUR } from "./v04/shots";
 import { V05, V05_DUR, V05_FPS, V05_LOOK } from "./v05/Video";
 import { BlockyProto } from "./blocky/Blocky";
 import { Stick3DProto } from "./blocky/Stick3D";
-import { V06 } from "./v06/Video";
+import { V06, V06_FPS, V06_FRAMES } from "./v06/Video";
 
 // Every video = one <Composition>. The style demos below are the reference films / starter templates (see STYLES.md).
 // They play silent: the films’ narration, music and effects are not shipped — each style’s pipeline/ folder says how to make yours.
@@ -81,7 +81,8 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="V05-Silent" component={V05} durationInFrames={Math.ceil(V05_DUR * V05_FPS)} fps={V05_FPS} width={1920} height={1080} defaultProps={{ audio: false }} />
       <Composition id="V05-Look" component={V05} durationInFrames={V05_LOOK.length} fps={V05_FPS} width={1920} height={1080} defaultProps={{ times: V05_LOOK, audio: false }}
         calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, (props as { times?: number[] }).times?.length ?? 1) })} />
-      <Composition id="V06" component={V06} durationInFrames={60 * 30} fps={30} width={1080} height={1920} defaultProps={{}} />
+      <Composition id="V06" component={V06} durationInFrames={V06_FRAMES} fps={V06_FPS} width={1080} height={1920} defaultProps={{}} />
+      <Composition id="V06-Silent" component={V06} durationInFrames={V06_FRAMES} fps={V06_FPS} width={1080} height={1920} defaultProps={{ audio: false }} />
       <Composition id="V06-Look" component={V06} durationInFrames={3} fps={30} width={1080} height={1920} defaultProps={{ times: [0.5, 1.5, 2.5] }}
         calculateMetadata={({ props }) => ({ durationInFrames: Math.max(1, (props as { times?: number[] }).times?.length ?? 1) })} />
       <Composition id="Stick3D-Proto" component={Stick3DProto} durationInFrames={180} fps={30} width={1080} height={1920} />
